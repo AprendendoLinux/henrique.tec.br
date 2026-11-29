@@ -163,7 +163,8 @@ def test_imagem_principal_e_ilustracao_propria(client):
     html = client.get("/").text
     assert 'class="hero-bg"' in html and 'class="pessoa"' in html and "unsplash" not in html
     assert 'class="hero-bg hero-mobile"' in html  # versão do celular, abaixo do botão
-    assert 'id="hb-moletom"' in html and 'id="hbm-moletom"' in html  # ids únicos por instância
+    assert 'id="hb-aura"' in html and 'id="hbm-aura"' in html  # ids únicos por instância
+    assert 'dev-retrato.webp' in html and client.get('/static/img/dev-retrato.webp').headers['content-type'] == 'image/webp'
 
 
 def test_busca_encontra_palavra_no_conteudo_com_trecho(client, wiki_on):

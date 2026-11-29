@@ -7,7 +7,7 @@
     {#- Descrição da página (meta description, Open Graph e Twitter); cada página pode sobrescrever o bloco. #}
     {%- if false %}{% block descricao %}Infraestrutura, Segurança, Redes e Desenvolvimento: servidores Linux, MikroTik, Docker, virtualização, firewall e sistemas web sob medida para empresas.{% endblock %}{% endif %}
 
-    {%- set card_url = base_publica(request) ~ "static/social-card.jpg?v=2" %}
+    {%- set card_url = base_publica(request) ~ "static/social-card.jpg?v=5" %}
     {%- set url_canonica = base_publica(request) ~ request.url.path.lstrip('/') %}
     {%- set titulo_pagina = self.title()|trim %}
     {%- set descricao_pagina = self.descricao()|trim|striptags|truncate(160, true, '…', 0) %}

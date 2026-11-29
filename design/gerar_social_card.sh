@@ -10,9 +10,9 @@ docker run --rm -v "$PWD":/app:ro -v "$OUT":/out -w /app python:3.11-slim sh -c 
 from jinja2 import Environment, FileSystemLoader
 from markupsafe import Markup
 env = Environment(loader=FileSystemLoader([\"templates\", \"design\"]))
-fig = env.get_template(\"partials/hero_bg.svg\").render(hb=\"hbc\", modo=\"mobile\")
+fig = env.get_template(\"partials/hero_bg.svg\").render(hb=\"hbc\", modo=\"mobile\", img_base=\"\")
 open(\"/out/card.html\", \"w\").write(env.get_template(\"social_card.html\").render(figura=Markup(fig)))
-"; chmod 666 /out/card.html'
+"; cp static/img/dev-retrato.webp /out/; chmod 666 /out/card.html /out/dev-retrato.webp'
 cat > "$OUT/shot.js" <<'JS'
 const puppeteer = require('puppeteer');
 (async () => {
@@ -20,6 +20,7 @@ const puppeteer = require('puppeteer');
   await p.setViewport({width: 1200, height: 630, deviceScaleFactor: 1});
   await p.goto('file:///out/card.html', {waitUntil: 'networkidle0', timeout: 60000});
   await p.evaluateHandle('document.fonts.ready');
+  await p.addStyleTag({content: '.hero-bg .cursor { animation: none !important; opacity: 1 !important; }'});  // cursor sempre aceso na imagem
   await p.screenshot({path: '/out/card.png'}); await b.close();
 })();
 JS

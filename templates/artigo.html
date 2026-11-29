@@ -15,7 +15,7 @@
         {"@type": "TechArticle", "@id": base ~ "conhecimento/" ~ pagina.slug ~ "#artigo",
          "headline": pagina.nome[:110], "description": pagina.resumo or pagina.nome,
          "url": base ~ "conhecimento/" ~ pagina.slug, "mainEntityOfPage": base ~ "conhecimento/" ~ pagina.slug,
-         "inLanguage": "pt-BR", "image": base ~ "static/social-card.jpg?v=2",
+         "inLanguage": "pt-BR", "image": base ~ "static/social-card.jpg?v=5",
          "datePublished": pagina.publicado.isoformat() if pagina.publicado else none,
          "dateModified": (pagina.atualizado or pagina.publicado).isoformat() if (pagina.atualizado or pagina.publicado) else none,
          "articleSection": pagina.capitulo, "wordCount": pagina.palavras,

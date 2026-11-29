@@ -18,13 +18,13 @@ def test_card_social_e_sitemap_usam_https_atras_do_proxy():
     from app import app
     with TestClient(app, client=("127.0.0.1", 5000)) as via_proxy:
         html = via_proxy.get("/", headers={"x-forwarded-proto": "https"}).text
-        assert '<meta property="og:image" content="https://testserver/static/social-card.jpg?v=2">' in html
+        assert '<meta property="og:image" content="https://testserver/static/social-card.jpg?v=5">' in html
         assert '<meta property="og:url" content="https://testserver/">' in html
         assert 'og:image:width" content="1200"' in html and 'og:image:height" content="630"' in html
         assert "<loc>https://testserver/</loc>" in via_proxy.get("/sitemap.xml", headers={"x-forwarded-proto": "https"}).text
     with TestClient(app, client=("200.10.20.30", 5000)) as direto:  # cliente não confiável não força https
         html = direto.get("/", headers={"x-forwarded-proto": "https"}).text
-        assert 'og:image" content="http://testserver/static/social-card.jpg?v=2"' in html
+        assert 'og:image" content="http://testserver/static/social-card.jpg?v=5"' in html
 
 
 def test_card_social_existe_e_tem_1200x630(client):
